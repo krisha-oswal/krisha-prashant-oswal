@@ -1,32 +1,25 @@
 station_id,channel,start_utc,end_utc,issue,action,note
-S01,temp_c,2025-03-08 06:10,2025-03-08 14:20,alpine cold snap,keep,Minimum -18.0 C is consistent with 2913 m elevation (8.3 C lapse offset vs network median) and smooth diurnal curve.
-S01,wind_kmh,2025-03-14 18:00,2025-03-14 18:00,extreme ridge wind event,keep,Peak wind 60.4 km/h at 2913 m elevation reflects real exposed-ridge storm conditions (not a sensor glitch; smooth ramp up/down).
-S01,wind_kmh,2025-03-14 21:40,2025-03-14 21:50,extreme ridge wind event,keep,Peak wind 53.3 km/h at 2913 m elevation reflects real exposed-ridge storm conditions (not a sensor glitch; smooth ramp up/down).
-S01,temp_c,2025-03-20 05:10,2025-03-20 13:40,alpine cold snap,keep,Minimum -16.1 C is consistent with 2913 m elevation (8.3 C lapse offset vs network median) and smooth diurnal curve.
-S01,wind_kmh,2025-03-23 17:10,2025-03-23 17:10,extreme ridge wind event,keep,Peak wind 50.0 km/h at 2913 m elevation reflects real exposed-ridge storm conditions (not a sensor glitch; smooth ramp up/down).
-S01,wind_kmh,2025-03-23 22:10,2025-03-23 22:10,extreme ridge wind event,keep,Peak wind 55.3 km/h at 2913 m elevation reflects real exposed-ridge storm conditions (not a sensor glitch; smooth ramp up/down).
-S01,wind_kmh,2025-03-24 03:30,2025-03-24 08:40,extreme ridge wind event,keep,Peak wind 57.8 km/h at 2913 m elevation reflects real exposed-ridge storm conditions (not a sensor glitch; smooth ramp up/down).
-S01,wind_kmh,2025-03-24 19:10,2025-03-24 19:10,extreme ridge wind event,keep,Peak wind 53.9 km/h at 2913 m elevation reflects real exposed-ridge storm conditions (not a sensor glitch; smooth ramp up/down).
-S01,temp_c,2025-04-03 03:40,2025-04-03 13:20,alpine cold snap,keep,Minimum -18.1 C is consistent with 2913 m elevation (8.3 C lapse offset vs network median) and smooth diurnal curve.
-S01,temp_c,2025-04-04 11:00,2025-04-04 13:40,alpine cold snap,keep,Minimum -17.5 C is consistent with 2913 m elevation (8.3 C lapse offset vs network median) and smooth diurnal curve.
-S01,temp_c,2025-04-05 11:10,2025-04-05 13:00,alpine cold snap,keep,Minimum -17.0 C is consistent with 2913 m elevation (8.3 C lapse offset vs network median) and smooth diurnal curve.
-S01,temp_c,2025-04-06 05:30,2025-04-06 13:00,alpine cold snap,keep,Minimum -18.7 C is consistent with 2913 m elevation (8.3 C lapse offset vs network median) and smooth diurnal curve.
-S01,wind_kmh,2025-04-09 18:30,2025-04-09 18:30,extreme ridge wind event,keep,Peak wind 50.9 km/h at 2913 m elevation reflects real exposed-ridge storm conditions (not a sensor glitch; smooth ramp up/down).
+S01,temp_c,2025-03-08 06:10,2025-03-08 14:20,real alpine cold snap,keep,Minimum -18.0 C matches 2913 m elevation lapse rate (~8.3 C cooler than lower stations) with normal diurnal cycle.
+S01,wind_kmh,2025-03-14 18:00,2025-03-14 21:50,real alpine ridge gales,keep,Peak wind 60.4 km/h at 2913 m elevation reflects real exposed-ridge storm conditions (smooth build-up/decay).
+S01,temp_c,2025-03-20 05:10,2025-03-20 13:40,real alpine cold snap,keep,Minimum -16.1 C matches 2913 m elevation lapse rate (~8.3 C cooler than lower stations) with normal diurnal cycle.
+S01,wind_kmh,2025-03-23 17:10,2025-03-24 08:40,real alpine ridge gales,keep,Peak wind 57.8 km/h at 2913 m elevation reflects real exposed-ridge storm conditions (smooth build-up/decay).
+S01,wind_kmh,2025-03-24 19:10,2025-03-24 19:10,real alpine ridge gales,keep,Peak wind 53.9 km/h at 2913 m elevation reflects real exposed-ridge storm conditions (smooth build-up/decay).
+S01,temp_c,2025-04-03 03:40,2025-04-03 13:20,real alpine cold snap,keep,Minimum -18.1 C matches 2913 m elevation lapse rate (~8.3 C cooler than lower stations) with normal diurnal cycle.
+S01,temp_c,2025-04-04 11:00,2025-04-04 13:40,real alpine cold snap,keep,Minimum -17.5 C matches 2913 m elevation lapse rate (~8.3 C cooler than lower stations) with normal diurnal cycle.
+S01,temp_c,2025-04-05 11:10,2025-04-05 13:00,real alpine cold snap,keep,Minimum -17.0 C matches 2913 m elevation lapse rate (~8.3 C cooler than lower stations) with normal diurnal cycle.
+S01,temp_c,2025-04-06 05:30,2025-04-06 13:00,real alpine cold snap,keep,Minimum -18.7 C matches 2913 m elevation lapse rate (~8.3 C cooler than lower stations) with normal diurnal cycle.
+S01,wind_kmh,2025-04-09 18:30,2025-04-09 18:30,real alpine ridge gales,keep,Peak wind 50.9 km/h at 2913 m elevation reflects real exposed-ridge storm conditions (smooth build-up/decay).
 S02,pressure_hpa,2025-03-21 17:20,2025-04-11 23:50,uncalibrated pressure step offset,correct,Pressure stepped by +6.60 hPa at 2025-03-21 17:20 relative to all peers; subtract +6.60 hPa from 2025-03-21 17:20 onward.
 S03,temp_c,2025-03-05 14:20,2025-03-05 14:20,out of physical range,exclude,"temp_c recorded unphysical value -40.0 outside [-35.0, 45.0]."
 S03,temp_c,2025-03-12 03:40,2025-03-12 03:40,out of physical range,exclude,"temp_c recorded unphysical value 85.0 outside [-35.0, 45.0]."
-S03,wind_kmh,2025-03-17 20:30,2025-03-17 20:30,extreme ridge wind event,keep,Peak wind 53.9 km/h at 1523 m elevation reflects real exposed-ridge storm conditions (not a sensor glitch; smooth ramp up/down).
 S03,temp_c,2025-03-18 06:00,2025-03-21 14:00,stuck sensor flatline,exclude,temp_c remained frozen at 6.5 for 481 consecutive intervals (80.2h).
 S03,temp_c,2025-04-02 22:10,2025-04-02 22:10,out of physical range,exclude,"temp_c recorded unphysical value -40.0 outside [-35.0, 45.0]."
 S03,temp_c,2025-04-08 09:50,2025-04-08 09:50,out of physical range,exclude,"temp_c recorded unphysical value 85.0 outside [-35.0, 45.0]."
+S04,temp_c,2025-03-18 12:00,2025-04-11 23:50,daytime solar heating bias,exclude,"Daytime (GHI>400) minus nighttime temp residual rose above baseline (-0.6 C) starting 2025-03-18, worsening to +3.8 C (r=0.86 with GHI)."
 S04,rain_mm,2025-03-29 01:20,2025-04-02 16:30,clogged funnel and release dump,exclude,Recorded 0.0 mm across 2 regional storm days (2025-03-29..2025-03-30) then dumped 33.4 mm in dry weather at 2025-04-02 16:10..2025-04-02 16:30.
-S04,temp_c,2025-04-04 12:00,2025-04-11 23:50,daytime solar heating bias,exclude,"Daytime (GHI>400) minus nighttime temp residual rose by +3.1 C after 2025-04-04 (reaching +3.8 C with high GHI correlation), indicating radiation-shield heating."
-S05,metadata,2025-03-01 00:00,2025-04-11 23:00,wrong station metadata coordinates,correct,"stations.csv lists (39.5700, -104.8957), 20.5 km from valid GPS fixes (39.7540, -104.8957); replace stations.csv coordinates with GPS median."
-S05,rh_pct,2025-03-07 12:10,2025-03-11 00:00,saturated over-range sensor,exclude,rh_pct saturated/exceeded physical limit (up to 105.0%) throughout 2025-03-07 12:10..2025-03-11 00:00.
-S06,wind_kmh,2025-03-17 17:10,2025-03-17 17:10,extreme ridge wind event,keep,Peak wind 53.6 km/h at 1891 m elevation reflects real exposed-ridge storm conditions (not a sensor glitch; smooth ramp up/down).
-S06,wind_kmh,2025-03-19 02:10,2025-03-19 02:10,extreme ridge wind event,keep,Peak wind 61.3 km/h at 1891 m elevation reflects real exposed-ridge storm conditions (not a sensor glitch; smooth ramp up/down).
+S05,metadata,2025-03-01 00:00,2025-04-11 23:00,wrong station metadata coordinates,correct,"stations.csv lists (39.5700, -104.8957), 20.5 km from consistent valid GPS fixes (39.7540, -104.8957); replace stations.csv coordinates with GPS median."
+S05,rh_pct,2025-03-07 12:00,2025-03-11 00:00,saturated over-range sensor,exclude,rh_pct saturated/exceeded physical limit (up to 105.0%) throughout 2025-03-07 12:00..2025-03-11 00:00.
 S06,all,2025-03-24 16:10,2025-04-11 23:50,logger clock offset,correct,Logger clock shifted by -6.0h vs GPS UTC after reboot at 2025-03-24 16:10; add +6.0h to post-reboot timestamps.
-S07,wind_kmh,2025-03-26 15:40,2025-04-11 23:50,anemometer calibration factor shift,correct,Wind ratio vs peers shifted from 1.06x to 0.25x at 2025-03-26 15:40 (factor 0.23); multiply post-change wind_kmh by 4.32.
-S08,wind_kmh,2025-03-14 20:50,2025-03-14 22:00,extreme ridge wind event,keep,Peak wind 53.8 km/h at 1437 m elevation reflects real exposed-ridge storm conditions (not a sensor glitch; smooth ramp up/down).
+S07,wind_kmh,2025-03-26 15:40,2025-04-11 23:50,anemometer calibration factor shift,correct,Wind scaling dropped to 0.25x of pre-swap peer ratio starting 2025-03-26 15:40; multiply post-swap wind_kmh by 3.95.
 S08,all,2025-03-16 14:00,2025-03-18 01:30,missing telemetry gap,exclude,No records logged for 2140 min (214 missing intervals).
-S08,all,2025-04-05 00:00,2025-04-05 23:50,duplicate day block,exclude,Identical duplicate rows for 2025-04-05 00:00..2025-04-05 23:50 appended out of order; deduplicate.
+S08,all,2025-04-05 00:00,2025-04-05 23:50,duplicate day block,correct,144 exact duplicate rows for 2025-04-05 00:00..2025-04-05 23:50 appended out of sequence; drop duplicate trailing rows and retain original records.
