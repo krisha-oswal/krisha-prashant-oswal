@@ -1,402 +1,62 @@
 station_id,channel,start_utc,end_utc,issue,action,note
-S01,pressure_hpa,2025-03-01 00:00,2025-04-11 23:50,cross-station outlier,exclude,pressure_hpa deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-01 00:00,2025-03-01 00:10,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-01 00:50,2025-03-01 01:10,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-01 07:20,2025-03-01 07:40,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-01 08:00,2025-03-01 08:10,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-01 09:40,2025-03-01 11:40,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-01 12:00,2025-03-01 13:00,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-01 12:00,2025-03-01 12:10,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-01 13:50,2025-03-01 14:10,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-01 18:50,2025-03-01 19:00,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-01 19:30,2025-03-02 00:00,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-02 03:20,2025-03-02 03:40,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-02 09:30,2025-03-02 14:50,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-02 16:20,2025-03-02 16:40,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-02 20:20,2025-03-02 23:20,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-03 11:20,2025-03-03 12:20,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-03 14:20,2025-03-03 15:30,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-03 16:10,2025-03-03 18:50,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-03 19:30,2025-03-03 22:00,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-03 23:30,2025-03-04 02:50,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-04 04:20,2025-03-04 04:30,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-04 05:10,2025-03-04 06:50,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-04 07:40,2025-03-04 10:00,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-04 11:00,2025-03-04 11:50,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-04 13:40,2025-03-05 06:50,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-05 04:00,2025-03-05 04:10,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-05 06:10,2025-03-05 08:40,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-05 09:00,2025-03-05 11:10,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-05 13:30,2025-03-05 15:00,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-05 14:40,2025-03-05 15:00,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-05 15:20,2025-03-05 15:30,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-05 16:20,2025-03-05 16:30,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-05 17:00,2025-03-05 17:20,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-05 17:10,2025-03-05 18:00,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-05 17:40,2025-03-05 17:50,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-05 20:20,2025-03-05 20:30,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-05 21:20,2025-03-05 21:40,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-05 23:10,2025-03-05 23:20,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-06 00:30,2025-03-06 00:40,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-06 07:10,2025-03-06 11:20,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-06 14:10,2025-03-06 14:20,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-06 18:40,2025-03-06 18:50,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-07 03:40,2025-03-07 04:50,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-07 05:20,2025-03-07 06:10,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-07 06:40,2025-03-07 08:30,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-07 08:50,2025-03-07 11:30,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-07 10:40,2025-03-07 15:00,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-08 01:50,2025-03-08 02:00,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-08 02:50,2025-03-08 03:00,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-08 03:30,2025-03-08 09:30,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-08 12:30,2025-03-08 13:40,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-08 14:00,2025-03-08 16:30,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-08 18:20,2025-03-08 18:40,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-08 19:20,2025-03-08 19:30,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-09 07:20,2025-03-09 07:40,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-09 08:00,2025-03-09 10:20,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-09 10:50,2025-03-09 11:10,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-09 11:50,2025-03-09 12:10,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-09 13:30,2025-03-09 14:50,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-09 18:30,2025-03-09 18:40,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-09 19:30,2025-03-09 19:50,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-09 19:40,2025-03-10 00:30,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-10 10:20,2025-03-10 10:30,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-10 11:20,2025-03-10 11:30,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-10 12:50,2025-03-10 13:00,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-10 17:00,2025-03-11 01:10,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-11 12:10,2025-03-11 12:40,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-11 13:40,2025-03-11 14:40,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-11 18:50,2025-03-12 01:30,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-12 12:00,2025-03-12 12:20,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-12 14:40,2025-03-13 01:40,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-12 16:10,2025-03-12 16:20,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-12 17:30,2025-03-12 17:40,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-13 08:30,2025-03-13 10:30,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-13 12:30,2025-03-13 12:40,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-13 13:00,2025-03-13 14:50,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-13 16:40,2025-03-14 00:20,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-14 07:10,2025-03-14 08:50,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-14 09:10,2025-03-14 09:20,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-14 11:00,2025-03-14 11:20,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-14 14:20,2025-03-14 19:10,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-14 19:30,2025-03-15 02:40,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-15 10:40,2025-03-16 01:40,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-15 20:50,2025-03-15 21:10,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-16 00:40,2025-03-16 00:50,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-16 01:20,2025-03-16 01:30,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-16 01:50,2025-03-16 02:00,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-16 02:20,2025-03-16 02:50,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-16 06:40,2025-03-16 08:10,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-16 09:00,2025-03-16 09:10,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-16 09:20,2025-03-16 11:00,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-16 10:20,2025-03-16 10:40,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-16 11:30,2025-03-16 14:10,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-16 11:50,2025-03-16 12:00,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-16 12:20,2025-03-16 12:30,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-16 14:20,2025-03-16 14:50,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-16 14:30,2025-03-17 00:30,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-16 15:30,2025-03-16 15:50,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-17 07:00,2025-03-17 08:00,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-17 08:40,2025-03-17 08:50,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-17 09:40,2025-03-17 09:50,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-17 10:10,2025-03-17 10:30,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-17 14:00,2025-03-17 15:00,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-17 15:20,2025-03-18 03:40,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-18 14:20,2025-03-19 04:10,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-19 06:00,2025-03-19 06:40,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-19 09:50,2025-03-20 01:40,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-20 05:20,2025-03-20 10:00,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-20 11:30,2025-03-20 15:10,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-20 16:40,2025-03-20 18:30,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-20 19:50,2025-03-20 20:00,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-20 20:20,2025-03-21 00:00,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-20 21:40,2025-03-20 21:50,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-20 22:40,2025-03-20 22:50,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-21 00:50,2025-03-21 02:10,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-21 12:20,2025-03-22 08:20,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-21 14:40,2025-03-21 18:30,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-21 18:50,2025-03-21 19:00,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-22 10:50,2025-03-22 11:10,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-22 14:00,2025-03-22 15:40,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-22 15:40,2025-03-22 16:00,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-22 16:20,2025-03-23 10:10,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-22 16:20,2025-03-22 16:30,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-23 13:50,2025-03-23 14:00,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-23 15:20,2025-03-24 03:20,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-23 15:30,2025-03-23 15:40,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-23 16:10,2025-03-23 16:20,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-23 19:00,2025-03-23 19:20,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-23 19:40,2025-03-23 21:50,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-24 00:50,2025-03-24 01:00,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-24 02:50,2025-03-24 08:50,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-24 04:20,2025-03-24 05:10,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-24 09:10,2025-03-24 10:00,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-24 10:20,2025-03-24 11:40,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-24 12:00,2025-03-24 12:30,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-24 14:30,2025-03-25 01:40,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-25 14:10,2025-03-25 15:00,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-25 15:40,2025-03-25 19:30,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-25 16:30,2025-03-25 16:40,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-25 19:50,2025-03-25 20:00,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-25 20:20,2025-03-26 03:10,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-26 14:40,2025-03-26 14:50,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-26 15:10,2025-03-26 15:30,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-26 18:10,2025-03-26 19:40,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-26 20:00,2025-03-27 01:40,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-27 12:40,2025-03-27 14:20,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-27 17:00,2025-03-27 20:20,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-27 20:40,2025-03-28 00:30,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-28 08:00,2025-03-28 08:30,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-28 11:10,2025-03-28 14:40,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-28 16:40,2025-03-29 00:50,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-29 05:30,2025-03-29 14:00,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-29 14:20,2025-03-29 16:50,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-29 17:20,2025-03-29 17:30,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-29 18:00,2025-03-29 18:40,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-29 19:00,2025-03-29 19:10,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-29 20:40,2025-03-29 21:00,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-29 23:00,2025-03-30 01:50,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-30 04:20,2025-03-30 04:30,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-30 05:00,2025-03-30 05:30,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-30 06:10,2025-03-30 14:50,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-30 08:30,2025-03-30 08:40,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-30 09:00,2025-03-30 09:30,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-30 09:50,2025-03-30 10:30,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-30 11:10,2025-03-30 11:20,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-30 15:30,2025-03-30 15:40,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-30 21:40,2025-03-30 21:50,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-30 22:10,2025-03-30 22:40,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-30 23:20,2025-03-30 23:40,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-31 00:00,2025-03-31 04:20,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-31 07:20,2025-03-31 11:00,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-31 12:30,2025-03-31 12:50,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-31 14:10,2025-03-31 14:30,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-31 18:50,2025-03-31 19:10,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-03-31 20:40,2025-03-31 22:20,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-03-31 20:50,2025-03-31 21:00,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,temp_c,2025-04-01 00:30,2025-04-01 03:20,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-04-01 06:30,2025-04-01 09:10,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-04-01 12:20,2025-04-01 20:10,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-04-01 21:10,2025-04-01 21:30,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-04-01 23:10,2025-04-02 00:40,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-04-02 01:40,2025-04-03 02:50,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-04-02 16:00,2025-04-02 16:10,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,temp_c,2025-04-03 03:40,2025-04-05 00:40,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-04-04 05:40,2025-04-04 05:50,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-04-04 06:50,2025-04-04 07:00,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-04-04 07:40,2025-04-04 08:00,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-04-04 08:20,2025-04-04 08:30,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,temp_c,2025-04-05 01:30,2025-04-05 03:00,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-04-05 03:30,2025-04-05 03:50,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-04-05 04:10,2025-04-05 04:30,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-04-05 06:10,2025-04-05 06:20,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-04-05 08:00,2025-04-05 15:30,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-04-05 16:40,2025-04-06 00:20,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-04-06 01:00,2025-04-06 02:00,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-04-06 07:30,2025-04-06 08:30,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-04-06 12:30,2025-04-06 14:30,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-04-06 16:40,2025-04-06 18:20,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-04-06 18:40,2025-04-06 19:00,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-04-06 20:20,2025-04-07 00:50,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-04-07 07:50,2025-04-07 08:20,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-04-07 08:50,2025-04-07 09:00,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-04-07 09:40,2025-04-07 14:20,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-04-07 16:20,2025-04-08 02:00,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-04-08 11:10,2025-04-08 11:40,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-04-08 12:20,2025-04-08 14:10,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-04-08 17:10,2025-04-09 02:00,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-04-08 22:50,2025-04-08 23:20,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-04-08 23:50,2025-04-09 00:00,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-04-09 00:20,2025-04-09 00:40,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-04-09 01:00,2025-04-09 01:10,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,temp_c,2025-04-09 14:10,2025-04-09 14:30,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-04-09 14:20,2025-04-09 14:40,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,temp_c,2025-04-09 14:50,2025-04-10 03:00,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-04-09 15:00,2025-04-09 15:40,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,wind_kmh,2025-04-09 16:10,2025-04-09 17:20,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S01,temp_c,2025-04-10 08:50,2025-04-10 09:00,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-04-10 12:30,2025-04-10 14:30,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-04-10 18:50,2025-04-10 19:50,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-04-10 20:10,2025-04-10 20:30,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-04-10 21:00,2025-04-10 21:10,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-04-10 21:30,2025-04-11 01:00,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-04-11 07:50,2025-04-11 08:00,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S01,temp_c,2025-04-11 18:50,2025-04-11 23:50,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S02,temp_c,2025-03-08 07:50,2025-03-08 08:10,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S02,wind_kmh,2025-03-18 13:30,2025-03-18 13:40,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S02,wind_kmh,2025-03-22 02:10,2025-03-22 02:20,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S02,wind_kmh,2025-03-26 00:30,2025-03-26 00:50,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S03,temp_c,2025-03-05 14:20,2025-03-05 14:20,out of physical range,exclude,"temp_c exceeds [-35.0, 45.0]."
-S03,wind_kmh,2025-03-08 04:40,2025-03-08 04:50,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S03,wind_kmh,2025-03-08 05:10,2025-03-08 05:20,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S03,temp_c,2025-03-12 03:40,2025-03-12 03:40,out of physical range,exclude,"temp_c exceeds [-35.0, 45.0]."
+S01,wind_kmh,2025-03-02 00:00,2025-04-09 23:50,wind residual shift,exclude,Daily wind residual shifted >5 km/h from station median on 15 days.
+S01,pressure_hpa,2025-03-21 17:20,2025-04-11 23:50,uncalibrated pressure step offset,correct,Station pressure jumped by -7.60 hPa at 2025-03-21 17:20 vs network peers (full post shift -6.70 hPa); subtract -6.70 hPa from 2025-03-21 17:20 onward.
+S02,wind_kmh,2025-03-04 00:00,2025-03-19 23:50,wind residual shift,exclude,Daily wind residual shifted >5 km/h from station median on 3 days.
+S02,pressure_hpa,2025-03-18 01:40,2025-04-11 23:50,uncalibrated pressure step offset,correct,Station pressure jumped by -9.57 hPa at 2025-03-18 01:40 vs network peers (full post shift +1.05 hPa); subtract +1.05 hPa from 2025-03-18 01:40 onward.
+S03,temp_c,2025-03-05 14:20,2025-03-05 14:20,out of physical range,exclude,"temp_c exceeds physical range [-35.0, 45.0]."
+S03,temp_c,2025-03-12 03:40,2025-03-12 03:40,out of physical range,exclude,"temp_c exceeds physical range [-35.0, 45.0]."
+S03,pressure_hpa,2025-03-16 14:00,2025-04-11 23:50,uncalibrated pressure step offset,correct,Station pressure jumped by +6.10 hPa at 2025-03-16 14:00 vs network peers (full post shift -3.45 hPa); subtract -3.45 hPa from 2025-03-16 14:00 onward.
+S03,wind_kmh,2025-03-17 00:00,2025-03-17 23:50,wind residual shift,exclude,Daily wind residual shifted >5 km/h from station median on 1 days.
 S03,temp_c,2025-03-18 06:00,2025-03-21 14:00,stuck sensor flatline,exclude,temp_c stayed constant at 6.5 for 481 consecutive intervals.
-S03,temp_c,2025-03-18 15:20,2025-03-18 16:30,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S03,temp_c,2025-03-18 17:30,2025-03-18 18:30,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S03,temp_c,2025-03-19 10:50,2025-03-19 11:10,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S03,temp_c,2025-03-19 12:40,2025-03-19 13:10,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S03,temp_c,2025-03-20 07:00,2025-03-20 07:10,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S03,temp_c,2025-03-20 07:40,2025-03-20 07:50,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S03,temp_c,2025-03-20 11:50,2025-03-20 14:00,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S03,temp_c,2025-03-20 14:20,2025-03-20 15:00,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S03,temp_c,2025-03-20 20:40,2025-03-20 20:50,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S03,temp_c,2025-04-02 22:10,2025-04-02 22:10,out of physical range,exclude,"temp_c exceeds [-35.0, 45.0]."
-S03,temp_c,2025-04-08 09:50,2025-04-08 09:50,out of physical range,exclude,"temp_c exceeds [-35.0, 45.0]."
-S04,wind_kmh,2025-03-09 05:20,2025-03-09 05:30,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S04,wind_kmh,2025-03-09 06:20,2025-03-09 06:30,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S04,wind_kmh,2025-03-20 04:30,2025-03-20 04:40,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S04,wind_kmh,2025-03-30 03:30,2025-03-30 04:00,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S04,wind_kmh,2025-04-02 16:00,2025-04-02 16:10,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S04,temp_c,2025-04-09 17:50,2025-04-09 18:40,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S04,temp_c,2025-04-09 19:50,2025-04-09 20:10,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S04,temp_c,2025-04-11 21:10,2025-04-11 21:20,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S05,rh_pct,2025-03-07 12:10,2025-03-07 12:10,out of physical range,exclude,"rh_pct exceeds [0.0, 100.0]."
-S05,rh_pct,2025-03-07 13:30,2025-03-07 13:30,out of physical range,exclude,"rh_pct exceeds [0.0, 100.0]."
-S05,rh_pct,2025-03-07 14:00,2025-03-07 14:00,out of physical range,exclude,"rh_pct exceeds [0.0, 100.0]."
-S05,rh_pct,2025-03-07 14:30,2025-03-07 14:30,out of physical range,exclude,"rh_pct exceeds [0.0, 100.0]."
-S05,rh_pct,2025-03-07 15:00,2025-03-07 15:00,out of physical range,exclude,"rh_pct exceeds [0.0, 100.0]."
-S05,rh_pct,2025-03-07 15:40,2025-03-07 15:40,out of physical range,exclude,"rh_pct exceeds [0.0, 100.0]."
-S05,rh_pct,2025-03-07 16:00,2025-03-07 16:00,out of physical range,exclude,"rh_pct exceeds [0.0, 100.0]."
-S05,rh_pct,2025-03-07 16:30,2025-03-07 16:30,out of physical range,exclude,"rh_pct exceeds [0.0, 100.0]."
-S05,rh_pct,2025-03-07 16:50,2025-03-07 17:00,out of physical range,exclude,"rh_pct exceeds [0.0, 100.0]."
-S05,rh_pct,2025-03-07 17:50,2025-03-07 17:50,out of physical range,exclude,"rh_pct exceeds [0.0, 100.0]."
-S05,rh_pct,2025-03-07 18:20,2025-03-07 18:20,out of physical range,exclude,"rh_pct exceeds [0.0, 100.0]."
-S05,rh_pct,2025-03-07 18:50,2025-03-07 18:50,out of physical range,exclude,"rh_pct exceeds [0.0, 100.0]."
-S05,rh_pct,2025-03-07 19:10,2025-03-07 19:30,out of physical range,exclude,"rh_pct exceeds [0.0, 100.0]."
-S05,rh_pct,2025-03-07 20:00,2025-03-07 20:00,out of physical range,exclude,"rh_pct exceeds [0.0, 100.0]."
-S05,rh_pct,2025-03-07 20:30,2025-03-07 20:30,out of physical range,exclude,"rh_pct exceeds [0.0, 100.0]."
-S05,rh_pct,2025-03-07 20:50,2025-03-07 20:50,out of physical range,exclude,"rh_pct exceeds [0.0, 100.0]."
-S05,rh_pct,2025-03-07 21:10,2025-03-07 21:40,out of physical range,exclude,"rh_pct exceeds [0.0, 100.0]."
-S05,rh_pct,2025-03-07 22:40,2025-03-07 23:40,out of physical range,exclude,"rh_pct exceeds [0.0, 100.0]."
-S05,rh_pct,2025-03-08 00:10,2025-03-08 00:40,out of physical range,exclude,"rh_pct exceeds [0.0, 100.0]."
-S05,rh_pct,2025-03-08 01:00,2025-03-08 01:00,out of physical range,exclude,"rh_pct exceeds [0.0, 100.0]."
-S05,rh_pct,2025-03-08 01:20,2025-03-08 02:10,out of physical range,exclude,"rh_pct exceeds [0.0, 100.0]."
-S05,rh_pct,2025-03-08 02:30,2025-03-08 02:30,out of physical range,exclude,"rh_pct exceeds [0.0, 100.0]."
-S05,rh_pct,2025-03-08 02:50,2025-03-08 02:50,out of physical range,exclude,"rh_pct exceeds [0.0, 100.0]."
-S05,rh_pct,2025-03-08 03:10,2025-03-08 05:50,out of physical range,exclude,"rh_pct exceeds [0.0, 100.0]."
+S03,temp_c,2025-04-02 22:10,2025-04-02 22:10,out of physical range,exclude,"temp_c exceeds physical range [-35.0, 45.0]."
+S03,temp_c,2025-04-08 09:50,2025-04-08 09:50,out of physical range,exclude,"temp_c exceeds physical range [-35.0, 45.0]."
+S04,wind_kmh,2025-03-04 00:00,2025-04-02 23:50,wind residual shift,exclude,Daily wind residual shifted >5 km/h from station median on 3 days.
+S04,pressure_hpa,2025-03-21 17:20,2025-04-11 23:50,uncalibrated pressure step offset,correct,Station pressure jumped by -6.90 hPa at 2025-03-21 17:20 vs network peers (full post shift -7.80 hPa); subtract -7.80 hPa from 2025-03-21 17:20 onward.
+S05,metadata,2025-03-01 00:00,2025-04-11 23:00,wrong station coordinates,correct,"stations.csv lists (39.5700, -104.8957) which is 20.5 km from consistent GPS fixes (39.7540, -104.8957); replace metadata with GPS coords."
+S05,rh_pct,2025-03-07 12:10,2025-03-07 12:10,out of physical range,exclude,"rh_pct exceeds physical range [0.0, 100.0]."
+S05,rh_pct,2025-03-07 13:30,2025-03-07 13:30,out of physical range,exclude,"rh_pct exceeds physical range [0.0, 100.0]."
+S05,rh_pct,2025-03-07 14:00,2025-03-07 14:00,out of physical range,exclude,"rh_pct exceeds physical range [0.0, 100.0]."
+S05,rh_pct,2025-03-07 14:30,2025-03-07 14:30,out of physical range,exclude,"rh_pct exceeds physical range [0.0, 100.0]."
+S05,rh_pct,2025-03-07 15:00,2025-03-07 15:00,out of physical range,exclude,"rh_pct exceeds physical range [0.0, 100.0]."
+S05,rh_pct,2025-03-07 15:40,2025-03-07 15:40,out of physical range,exclude,"rh_pct exceeds physical range [0.0, 100.0]."
+S05,rh_pct,2025-03-07 16:00,2025-03-07 16:00,out of physical range,exclude,"rh_pct exceeds physical range [0.0, 100.0]."
+S05,rh_pct,2025-03-07 16:30,2025-03-07 16:30,out of physical range,exclude,"rh_pct exceeds physical range [0.0, 100.0]."
+S05,rh_pct,2025-03-07 16:50,2025-03-07 17:00,out of physical range,exclude,"rh_pct exceeds physical range [0.0, 100.0]."
+S05,rh_pct,2025-03-07 17:50,2025-03-07 17:50,out of physical range,exclude,"rh_pct exceeds physical range [0.0, 100.0]."
+S05,rh_pct,2025-03-07 18:20,2025-03-07 18:20,out of physical range,exclude,"rh_pct exceeds physical range [0.0, 100.0]."
+S05,rh_pct,2025-03-07 18:50,2025-03-07 18:50,out of physical range,exclude,"rh_pct exceeds physical range [0.0, 100.0]."
+S05,rh_pct,2025-03-07 19:10,2025-03-07 19:30,out of physical range,exclude,"rh_pct exceeds physical range [0.0, 100.0]."
+S05,rh_pct,2025-03-07 20:00,2025-03-07 20:00,out of physical range,exclude,"rh_pct exceeds physical range [0.0, 100.0]."
+S05,rh_pct,2025-03-07 20:30,2025-03-07 20:30,out of physical range,exclude,"rh_pct exceeds physical range [0.0, 100.0]."
+S05,rh_pct,2025-03-07 20:50,2025-03-07 20:50,out of physical range,exclude,"rh_pct exceeds physical range [0.0, 100.0]."
+S05,rh_pct,2025-03-07 21:10,2025-03-07 21:40,out of physical range,exclude,"rh_pct exceeds physical range [0.0, 100.0]."
+S05,rh_pct,2025-03-07 22:40,2025-03-07 23:40,out of physical range,exclude,"rh_pct exceeds physical range [0.0, 100.0]."
+S05,rh_pct,2025-03-08 00:10,2025-03-08 00:40,out of physical range,exclude,"rh_pct exceeds physical range [0.0, 100.0]."
+S05,rh_pct,2025-03-08 01:00,2025-03-08 01:00,out of physical range,exclude,"rh_pct exceeds physical range [0.0, 100.0]."
+S05,rh_pct,2025-03-08 01:20,2025-03-08 02:10,out of physical range,exclude,"rh_pct exceeds physical range [0.0, 100.0]."
+S05,rh_pct,2025-03-08 02:30,2025-03-08 02:30,out of physical range,exclude,"rh_pct exceeds physical range [0.0, 100.0]."
+S05,rh_pct,2025-03-08 02:50,2025-03-08 02:50,out of physical range,exclude,"rh_pct exceeds physical range [0.0, 100.0]."
+S05,rh_pct,2025-03-08 03:10,2025-03-08 05:50,out of physical range,exclude,"rh_pct exceeds physical range [0.0, 100.0]."
 S05,rh_pct,2025-03-08 03:10,2025-03-08 05:50,stuck sensor flatline,exclude,rh_pct stayed constant at 101.0 for 17 consecutive intervals.
-S05,rh_pct,2025-03-08 06:10,2025-03-08 06:30,out of physical range,exclude,"rh_pct exceeds [0.0, 100.0]."
-S05,rh_pct,2025-03-08 06:50,2025-03-08 07:00,out of physical range,exclude,"rh_pct exceeds [0.0, 100.0]."
-S05,rh_pct,2025-03-08 07:30,2025-03-08 08:50,out of physical range,exclude,"rh_pct exceeds [0.0, 100.0]."
-S05,rh_pct,2025-03-08 09:10,2025-03-08 12:50,out of physical range,exclude,"rh_pct exceeds [0.0, 100.0]."
-S05,rh_pct,2025-03-08 13:10,2025-03-11 00:00,out of physical range,exclude,"rh_pct exceeds [0.0, 100.0]."
+S05,rh_pct,2025-03-08 06:10,2025-03-08 06:30,out of physical range,exclude,"rh_pct exceeds physical range [0.0, 100.0]."
+S05,rh_pct,2025-03-08 06:50,2025-03-08 07:00,out of physical range,exclude,"rh_pct exceeds physical range [0.0, 100.0]."
+S05,rh_pct,2025-03-08 07:30,2025-03-08 08:50,out of physical range,exclude,"rh_pct exceeds physical range [0.0, 100.0]."
+S05,rh_pct,2025-03-08 09:10,2025-03-08 12:50,out of physical range,exclude,"rh_pct exceeds physical range [0.0, 100.0]."
+S05,rh_pct,2025-03-08 13:10,2025-03-11 00:00,out of physical range,exclude,"rh_pct exceeds physical range [0.0, 100.0]."
 S05,rh_pct,2025-03-10 06:10,2025-03-10 08:00,stuck sensor flatline,exclude,rh_pct stayed constant at 103.0 for 12 consecutive intervals.
 S05,rh_pct,2025-03-10 17:20,2025-03-10 20:40,stuck sensor flatline,exclude,rh_pct stayed constant at 104.0 for 21 consecutive intervals.
-S05,temp_c,2025-03-14 08:00,2025-03-14 08:10,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S05,wind_kmh,2025-03-16 14:40,2025-03-16 14:50,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S05,temp_c,2025-03-17 07:30,2025-03-17 07:50,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S05,wind_kmh,2025-03-30 03:30,2025-03-30 04:10,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
+S05,wind_kmh,2025-03-14 00:00,2025-03-14 23:50,wind residual shift,exclude,Daily wind residual shifted >5 km/h from station median on 1 days.
+S05,pressure_hpa,2025-03-21 17:20,2025-04-11 23:50,uncalibrated pressure step offset,correct,Station pressure jumped by -8.10 hPa at 2025-03-21 17:20 vs network peers (full post shift -8.55 hPa); subtract -8.55 hPa from 2025-03-21 17:20 onward.
 S05,rh_pct,2025-03-30 04:30,2025-03-30 06:40,stuck sensor flatline,exclude,rh_pct stayed constant at 100.0 for 14 consecutive intervals.
-S06,wind_kmh,2025-03-01 22:50,2025-03-01 23:00,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S06,wind_kmh,2025-03-02 20:00,2025-03-02 20:10,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S06,temp_c,2025-03-04 19:10,2025-03-04 19:30,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,temp_c,2025-03-04 19:50,2025-03-04 20:00,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,temp_c,2025-03-04 20:20,2025-03-04 21:40,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,temp_c,2025-03-04 22:30,2025-03-04 23:00,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,temp_c,2025-03-05 04:40,2025-03-05 06:00,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,temp_c,2025-03-05 09:00,2025-03-05 09:20,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,temp_c,2025-03-06 18:20,2025-03-06 18:30,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,temp_c,2025-03-06 18:50,2025-03-06 19:30,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,wind_kmh,2025-03-06 20:10,2025-03-06 20:20,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S06,wind_kmh,2025-03-06 20:40,2025-03-06 21:00,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S06,wind_kmh,2025-03-11 22:10,2025-03-11 22:20,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S06,wind_kmh,2025-03-13 16:20,2025-03-13 16:50,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S06,wind_kmh,2025-03-13 19:50,2025-03-13 20:30,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
 S06,rain_mm,2025-03-14 12:50,2025-03-14 14:50,stuck sensor flatline,exclude,rain_mm stayed constant at 0.2 for 13 consecutive intervals.
-S06,temp_c,2025-03-16 07:20,2025-03-16 07:30,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,wind_kmh,2025-03-19 12:30,2025-03-19 12:40,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S06,wind_kmh,2025-03-19 16:30,2025-03-19 16:40,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S06,wind_kmh,2025-03-21 16:50,2025-03-21 17:00,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S06,all,2025-03-24 10:10,2025-03-24 16:00,duplicate timestamps,exclude,Timestamps repeated in logger CSV between 2025-03-24 10:10 and 2025-03-24 16:00.
-S06,temp_c,2025-03-24 11:10,2025-03-24 11:40,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,temp_c,2025-03-24 14:40,2025-03-24 16:20,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,temp_c,2025-03-24 20:00,2025-03-25 01:40,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,temp_c,2025-03-25 13:10,2025-03-25 15:00,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,temp_c,2025-03-25 21:00,2025-03-26 02:30,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,temp_c,2025-03-26 11:30,2025-03-26 11:40,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,temp_c,2025-03-26 12:00,2025-03-26 17:00,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,wind_kmh,2025-03-26 14:40,2025-03-26 14:50,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S06,wind_kmh,2025-03-26 15:10,2025-03-26 15:30,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S06,temp_c,2025-03-26 19:30,2025-03-26 19:40,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,temp_c,2025-03-26 20:00,2025-03-27 01:40,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,temp_c,2025-03-27 12:20,2025-03-27 14:50,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,temp_c,2025-03-27 18:40,2025-03-27 20:00,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,temp_c,2025-03-27 20:50,2025-03-28 00:30,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,temp_c,2025-03-28 11:00,2025-03-28 14:50,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,wind_kmh,2025-03-28 13:20,2025-03-28 13:30,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S06,temp_c,2025-03-28 19:00,2025-03-28 20:10,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,temp_c,2025-03-28 22:10,2025-03-29 00:40,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,temp_c,2025-03-29 11:40,2025-03-29 13:30,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,wind_kmh,2025-03-29 12:50,2025-03-29 13:00,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S06,temp_c,2025-03-29 13:50,2025-03-29 15:30,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,wind_kmh,2025-03-29 20:30,2025-03-29 20:50,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S06,temp_c,2025-03-29 20:40,2025-03-29 21:00,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,rh_pct,2025-03-29 22:50,2025-03-30 01:10,stuck sensor flatline,exclude,rh_pct stayed constant at 100.0 for 15 consecutive intervals.
-S06,temp_c,2025-03-29 23:00,2025-03-30 01:10,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,wind_kmh,2025-03-30 11:10,2025-03-30 11:20,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S06,temp_c,2025-03-30 12:10,2025-03-30 15:40,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,temp_c,2025-03-30 21:00,2025-03-30 21:30,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,temp_c,2025-03-30 22:00,2025-03-30 22:40,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,temp_c,2025-03-30 23:20,2025-03-30 23:30,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,temp_c,2025-03-31 00:20,2025-03-31 00:40,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,temp_c,2025-03-31 10:40,2025-03-31 10:50,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,temp_c,2025-03-31 11:40,2025-03-31 13:00,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,wind_kmh,2025-03-31 12:20,2025-03-31 13:30,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S06,temp_c,2025-03-31 13:20,2025-03-31 16:20,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,wind_kmh,2025-03-31 14:40,2025-03-31 15:50,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S06,temp_c,2025-03-31 21:00,2025-03-31 22:40,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,temp_c,2025-04-01 00:30,2025-04-01 01:50,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,temp_c,2025-04-01 02:10,2025-04-01 02:20,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,temp_c,2025-04-01 02:40,2025-04-01 02:50,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,temp_c,2025-04-01 08:30,2025-04-01 09:10,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,temp_c,2025-04-01 12:20,2025-04-01 14:30,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,temp_c,2025-04-01 15:40,2025-04-01 16:00,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,temp_c,2025-04-01 23:10,2025-04-01 23:50,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,temp_c,2025-04-02 06:50,2025-04-02 07:50,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,temp_c,2025-04-02 12:30,2025-04-02 15:20,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,temp_c,2025-04-02 19:10,2025-04-03 02:00,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,temp_c,2025-04-03 08:50,2025-04-03 10:20,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,temp_c,2025-04-03 11:00,2025-04-03 13:40,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,wind_kmh,2025-04-03 11:00,2025-04-03 11:20,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S06,wind_kmh,2025-04-03 11:50,2025-04-03 12:20,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S06,temp_c,2025-04-03 22:10,2025-04-04 00:20,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,temp_c,2025-04-04 00:40,2025-04-04 00:50,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,temp_c,2025-04-04 02:10,2025-04-04 02:20,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,temp_c,2025-04-04 18:40,2025-04-04 20:20,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,temp_c,2025-04-04 20:40,2025-04-04 21:40,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,temp_c,2025-04-04 23:10,2025-04-05 00:00,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,temp_c,2025-04-05 18:20,2025-04-06 02:00,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,temp_c,2025-04-06 12:30,2025-04-06 14:40,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,wind_kmh,2025-04-06 15:40,2025-04-06 15:50,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S06,temp_c,2025-04-06 20:40,2025-04-07 01:00,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,temp_c,2025-04-07 10:00,2025-04-07 14:30,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,temp_c,2025-04-07 19:00,2025-04-08 01:40,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,temp_c,2025-04-08 09:20,2025-04-08 14:40,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,temp_c,2025-04-08 19:20,2025-04-09 01:50,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,temp_c,2025-04-09 09:50,2025-04-09 12:20,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,temp_c,2025-04-09 13:40,2025-04-09 15:30,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,temp_c,2025-04-09 16:00,2025-04-09 16:20,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,wind_kmh,2025-04-09 16:20,2025-04-09 16:30,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S06,wind_kmh,2025-04-09 16:50,2025-04-09 17:00,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S06,temp_c,2025-04-09 19:40,2025-04-10 03:00,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,temp_c,2025-04-10 12:00,2025-04-10 16:00,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,wind_kmh,2025-04-10 14:40,2025-04-10 14:50,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S06,temp_c,2025-04-10 21:00,2025-04-11 01:00,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S06,temp_c,2025-04-11 10:00,2025-04-11 14:30,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S07,wind_kmh,2025-03-03 06:30,2025-03-03 06:40,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S07,wind_kmh,2025-03-07 10:10,2025-03-07 10:20,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S07,wind_kmh,2025-03-07 10:40,2025-03-07 10:50,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S07,wind_kmh,2025-03-22 08:00,2025-03-22 08:40,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S07,wind_kmh,2025-03-27 12:50,2025-03-27 13:00,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S08,all,2025-03-16 13:50,2025-03-18 01:40,missing data gap,exclude,Logger records jump 2150 minutes with no rows logged.
-S08,temp_c,2025-03-23 15:50,2025-03-23 16:00,cross-station outlier,exclude,temp_c deviates >5 MAD from raw network median.
-S08,wind_kmh,2025-03-29 20:30,2025-03-29 20:50,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
+S06,wind_kmh,2025-03-17 00:00,2025-03-21 23:50,wind residual shift,exclude,Daily wind residual shifted >5 km/h from station median on 2 days.
+S06,pressure_hpa,2025-03-21 17:20,2025-03-24 16:00,uncalibrated pressure step offset,correct,Station pressure jumped by -4.50 hPa at 2025-03-21 17:20 vs network peers (full post shift -6.30 hPa); subtract -6.30 hPa from 2025-03-21 17:20 onward.
+S06,all,2025-03-24 17:00,2025-04-11 23:00,logger clock offset,correct,Logger clock shifted by -6.0h relative to GPS UTC starting near 2025-03-24 17:00; add +6.0h to post-reboot timestamps.
+S06,rh_pct,2025-03-30 04:49,2025-03-30 07:09,stuck sensor flatline,exclude,rh_pct stayed constant at 100.0 for 15 consecutive intervals.
+S07,wind_kmh,2025-03-04 00:00,2025-04-09 23:50,wind residual shift,exclude,Daily wind residual shifted >5 km/h from station median on 9 days.
+S07,pressure_hpa,2025-03-18 01:40,2025-04-11 23:50,uncalibrated pressure step offset,correct,Station pressure jumped by -6.48 hPa at 2025-03-18 01:40 vs network peers (full post shift -3.70 hPa); subtract -3.70 hPa from 2025-03-18 01:40 onward.
+S08,wind_kmh,2025-03-04 00:00,2025-03-19 23:50,wind residual shift,exclude,Daily wind residual shifted >5 km/h from station median on 3 days.
+S08,all,2025-03-16 14:00,2025-03-18 01:30,missing data gap,exclude,No telemetry logged for 2140 minutes (214 intervals).
+S08,pressure_hpa,2025-03-24 16:10,2025-04-11 23:50,uncalibrated pressure step offset,correct,Station pressure jumped by -4.00 hPa at 2025-03-24 16:10 vs network peers (full post shift -3.95 hPa); subtract -3.95 hPa from 2025-03-24 16:10 onward.
 S08,rain_mm,2025-03-29 23:10,2025-03-30 02:10,stuck sensor flatline,exclude,rain_mm stayed constant at 0.2 for 19 consecutive intervals.
-S08,wind_kmh,2025-03-30 09:50,2025-03-30 10:00,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S08,wind_kmh,2025-04-04 02:20,2025-04-04 02:30,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S08,wind_kmh,2025-04-04 02:50,2025-04-04 03:00,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S08,wind_kmh,2025-04-04 03:20,2025-04-04 03:30,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S08,all,2025-04-05 00:00,2025-04-05 23:50,duplicate timestamps,exclude,Timestamps repeated in logger CSV between 2025-04-05 00:00 and 2025-04-05 23:50.
-S08,wind_kmh,2025-04-07 00:10,2025-04-07 01:00,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
-S08,wind_kmh,2025-04-07 01:20,2025-04-07 01:40,cross-station outlier,exclude,wind_kmh deviates >5 MAD from raw network median.
+S08,all,2025-04-05 00:00,2025-04-05 23:50,duplicate day block,exclude,Exact duplicate rows for 2025-04-05 00:00..2025-04-05 23:50 appended out of sequence; drop duplicates.
