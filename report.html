@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Ridgeline Weather Network — Spring Health Report</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 12mm 14mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #1c242b;
+      background: #f5f3ee;
+      margin: 0;
+      padding: 24px 0;
+      line-height: 1.42;
+      font-size: 13px;
+    }
+    .page {
+      width: 210mm;
+      max-width: 100%;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 14mm 15mm;
+      box-shadow: 0 2px 14px rgba(0,0,0,0.08);
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .page { box-shadow: none; padding: 0; width: 100%; }
+    }
+    header {
+      border-bottom: 2px solid #1c242b;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    header h1 {
+      font-size: 19px;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+    header .meta {
+      font-size: 11.5px;
+      color: #55616d;
+      text-align: right;
+    }
+    .decisions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .callout {
+      border: 1px solid #d5d9de;
+      border-left: 4px solid #1f5c4e;
+      background: #f8faf9;
+      padding: 10px 12px;
+      border-radius: 2px;
+    }
+    .callout.visit {
+      border-left-color: #b4432c;
+      background: #fdf8f6;
+    }
+    .callout h2 {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin: 0 0 4px 0;
+      color: #49545f;
+    }
+    .callout p {
+      margin: 0;
+      font-size: 12.5px;
+    }
+    .callout strong { color: #11181f; }
+    h3 {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #3a4652;
+      margin: 14px 0 6px 0;
+      border-bottom: 1px solid #e3e6ea;
+      padding-bottom: 3px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+      margin-bottom: 10px;
+    }
+    th {
+      text-align: left;
+      background: #f0f2f4;
+      padding: 5px 6px;
+      font-weight: 600;
+      border-bottom: 1.5px solid #c9d0d8;
+      color: #26313a;
+    }
+    td {
+      padding: 5px 6px;
+      border-bottom: 1px solid #ebedf0;
+      vertical-align: top;
+    }
+    .badge {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 2px;
+      font-size: 10.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .ok { background: #e3f2ec; color: #165947; }
+    .fix { background: #fef3d6; color: #7c5407; }
+    .warn { background: #fbe5e1; color: #9c2b17; }
+    .grid-wrap {
+      margin: 8px 0 12px 0;
+    }
+    .legend {
+      font-size: 10.5px;
+      color: #55616d;
+      margin-top: 3px;
+    }
+    .legend span {
+      display: inline-block;
+      margin-right: 12px;
+    }
+    .dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 14px;
+      margin-top: 8px;
+    }
+    ul {
+      margin: 4px 0 0 0;
+      padding-left: 16px;
+      font-size: 11.5px;
+    }
+    li { margin-bottom: 3px; }
+    footer {
+      margin-top: 10px;
+      padding-top: 6px;
+      border-top: 1px solid #e3e6ea;
+      font-size: 10.5px;
+      color: #616d78;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div>
+        <h1>Ridgeline Weather Network — Spring Health Report</h1>
+      </div>
+      <div class="meta">
+        Period: 1 Mar – 11 Apr 2025 (6 weeks, 8 stations)<br>
+        Prepared for Monday Coordinator Review
+      </div>
+    </header>
+
+    <div class="decisions">
+      <div class="callout">
+        <h2>Decision 1 · Spring Climate Summary Data</h2>
+        <p><strong>7 of 8 stations are usable</strong> for the spring summary once three desk fixes are applied (clock shift at S06, pressure offset at S02, wind scaling at S07, and deduplicating S08). <strong>Exclude only 4 specific sensor windows</strong> (S03 temp flatline/spikes, S04 clogged rain &amp; post-Mar 18 daytime temp, S05 wet RH, S08 36h outage).</p>
+      </div>
+      <div class="callout visit">
+        <h2>Decision 2 · Where to Send the Technician</h2>
+        <p><strong>Send them to S04 (Foothills Community Garden).</strong> It is the only station with an active, worsening hardware fault that cannot be fixed at a desk: daytime temperatures now read up to <strong>+6.9 °C too warm</strong> in full sun since the fence/post repainting on 15 March. Every other active issue can be repaired in software first.</p>
+      </div>
+    </div>
+
+    <h3>1. Six-Week Data Readiness by Station (1 March – 11 April 2025)</h3>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:17%;">Station</th>
+          <th style="width:14%;">Summary Status</th>
+          <th style="width:37%;">What We Found (Plain English)</th>
+          <th style="width:32%;">What to Do for Spring Summary</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>S01</strong> · Saddle Ridge Hut<br><span style="color:#667">2,913 m</span></td>
+          <td><span class="badge ok">Use as-is</span></td>
+          <td>Looks cold (to &minus;18.7 °C) and windy (to 60.4 km/h), but matches its high ridge elevation and nearby storms.</td>
+          <td><strong>Keep all records.</strong> Do not trim high winds or low temperatures; they are real mountain weather.</td>
+        </tr>
+        <tr>
+          <td><strong>S02</strong> · North Mesa School<br><span style="color:#667">1,623 m</span></td>
+          <td><span class="badge fix">Desk fix</span></td>
+          <td>Old pressure board was accurate; spare board fitted 21 Mar (17:20 UTC) was uncalibrated and reads +6.6 hPa too high.</td>
+          <td><strong>Subtract 6.6 hPa</strong> from S02 pressure from 21 Mar 17:20 UTC onward; all other channels are clean.</td>
+        </tr>
+        <tr>
+          <td><strong>S03</strong> · Valley Library<br><span style="color:#667">1,523 m</span></td>
+          <td><span class="badge fix">Trim 80h</span></td>
+          <td>Thermometer froze at 6.5 °C for 80 hours (18–21 Mar) plus four 10-min &minus;40/+85 °C wiring glitches.</td>
+          <td><strong>Exclude</strong> those 4 single readings and 18–21 Mar temp; all other dates and sensors are reliable.</td>
+        </tr>
+        <tr>
+          <td><strong>S04</strong> · Foothills Garden<br><span style="color:#667">1,763 m</span></td>
+          <td><span class="badge warn">Partial exclude</span></td>
+          <td>(1) Rain funnel clogged 29 Mar–2 Apr, then dumped 33.4 mm when cleaned. (2) Daytime temp biased warm after 15 Mar repaint, reaching +6.9 °C by 11 Apr.</td>
+          <td><strong>Exclude</strong> 29 Mar–2 Apr 10-min rain (note 6-wk total 59.8 mm still matches peers). <strong>Exclude</strong> S04 temp from 18 Mar onward until shield inspected.</td>
+        </tr>
+        <tr>
+          <td><strong>S05</strong> · Eastside Rec<br><span style="color:#667">1,644 m</span></td>
+          <td><span class="badge fix">Trim 3.5d + map</span></td>
+          <td>Humidity stuck at 100–105% on 7–10 Mar, then recovered. Map sheet lists lat 39.57° instead of GPS 39.754° (20 km off).</td>
+          <td><strong>Exclude</strong> 7–10 Mar humidity; <strong>update map sheet</strong> to 39.754°N. Rest of 6 weeks is clean.</td>
+        </tr>
+        <tr>
+          <td><strong>S06</strong> · South Hills Fire<br><span style="color:#667">1,891 m</span></td>
+          <td><span class="badge fix">Desk fix</span></td>
+          <td>After 24 Mar battery swap (16:10 UTC), logger restarted on local Mountain Daylight Time (&minus;6h) instead of UTC.</td>
+          <td><strong>Add +6 hours</strong> to S06 timestamps after the 24 Mar reboot; all 7 weather channels are then clean.</td>
+        </tr>
+        <tr>
+          <td><strong>S07</strong> · Riverbend Farm<br><span style="color:#667">1,525 m</span></td>
+          <td><span class="badge fix">Desk fix</span></td>
+          <td>Replacement anemometer fitted 26 Mar (15:40 UTC) reads 4&times; too slow (0.25&times; true speed). Wind direction is fine.</td>
+          <td><strong>Multiply</strong> S07 wind speed by <strong>3.95&times;</strong> from 26 Mar 15:40 UTC onward; all other channels are clean.</td>
+        </tr>
+        <tr>
+          <td><strong>S08</strong> · Plains Grange<br><span style="color:#667">1,437 m</span></td>
+          <td><span class="badge fix">Deduplicate</span></td>
+          <td>SIM data outage left a 36-hour gap (16–18 Mar). Also, 5 Apr was exported twice at the end of the file.</td>
+          <td><strong>Drop the duplicate copy</strong> of 5 Apr at the end of the file and leave the 36-hour gap blank.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="grid-wrap">
+      <svg viewBox="0 0 740 202" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="display:block;font-family:inherit;">
+        <rect x="0" y="0" width="740" height="202" fill="#fafaf8" stroke="#e3e6ea"/>
+        <text x="12" y="18" font-size="10.5" font-weight="600" fill="#3a4652">WEEKLY HEALTH MAP (W1: Mar 1–7 · W2: Mar 8–14 · W3: Mar 15–21 · W4: Mar 22–28 · W5: Mar 29–Apr 4 · W6: Apr 5–11)</text>
+        <g font-size="10" font-weight="600" fill="#49545f" text-anchor="middle">
+          <text x="165" y="36">W1</text><text x="260" y="36">W2</text><text x="355" y="36">W3</text>
+          <text x="450" y="36">W4</text><text x="545" y="36">W5</text><text x="640" y="36">W6</text>
+        </g>
+        <!-- S01 -->
+        <text x="12" y="54" font-size="10.5" fill="#1c242b">S01 Saddle Ridge</text>
+        <rect x="122" y="43" width="86" height="14" fill="#cde8dc"/><rect x="217" y="43" width="86" height="14" fill="#cde8dc"/>
+        <rect x="312" y="43" width="86" height="14" fill="#cde8dc"/><rect x="407" y="43" width="86" height="14" fill="#cde8dc"/>
+        <rect x="502" y="43" width="86" height="14" fill="#cde8dc"/><rect x="597" y="43" width="86" height="14" fill="#cde8dc"/>
+        <g font-size="9" fill="#165947" text-anchor="middle">
+          <text x="165" y="53">Clean (alpine)</text><text x="260" y="53">Clean (gales)</text><text x="355" y="53">Clean</text>
+          <text x="450" y="53">Clean (gales)</text><text x="545" y="53">Clean</text><text x="640" y="53">Clean</text>
+        </g>
+        <!-- S02 -->
+        <text x="12" y="73" font-size="10.5" fill="#1c242b">S02 North Mesa</text>
+        <rect x="122" y="62" width="86" height="14" fill="#cde8dc"/><rect x="217" y="62" width="86" height="14" fill="#cde8dc"/>
+        <rect x="312" y="62" width="86" height="14" fill="#cde8dc"/><rect x="407" y="62" width="86" height="14" fill="#fde7b2"/>
+        <rect x="502" y="62" width="86" height="14" fill="#fde7b2"/><rect x="597" y="62" width="86" height="14" fill="#fde7b2"/>
+        <g font-size="9" fill="#4b3a0c" text-anchor="middle">
+          <text x="165" y="72" fill="#165947">Clean</text><text x="260" y="72" fill="#165947">Clean</text><text x="355" y="72" fill="#165947">Clean</text>
+          <text x="450" y="72">P +6.6 hPa</text><text x="545" y="72">P +6.6 hPa</text><text x="640" y="72">P +6.6 hPa</text>
+        </g>
+        <!-- S03 -->
+        <text x="12" y="92" font-size="10.5" fill="#1c242b">S03 Valley Lib.</text>
+        <rect x="122" y="81" width="86" height="14" fill="#cde8dc"/><rect x="217" y="81" width="86" height="14" fill="#cde8dc"/>
+        <rect x="312" y="81" width="86" height="14" fill="#f7c9c0"/><rect x="407" y="81" width="86" height="14" fill="#cde8dc"/>
+        <rect x="502" y="81" width="86" height="14" fill="#cde8dc"/><rect x="597" y="81" width="86" height="14" fill="#cde8dc"/>
+        <g font-size="9" fill="#165947" text-anchor="middle">
+          <text x="165" y="91">1 spike (&minus;40)</text><text x="260" y="91">1 spike (+85)</text><text x="355" y="91" fill="#8d2412">T stuck 6.5°C</text>
+          <text x="450" y="91">Clean</text><text x="545" y="91">1 spike (&minus;40)</text><text x="640" y="91">1 spike (+85)</text>
+        </g>
+        <!-- S04 -->
+        <text x="12" y="111" font-size="10.5" fill="#1c242b">S04 Foothills</text>
+        <rect x="122" y="100" width="86" height="14" fill="#cde8dc"/><rect x="217" y="100" width="86" height="14" fill="#cde8dc"/>
+        <rect x="312" y="100" width="86" height="14" fill="#f7c9c0"/><rect x="407" y="100" width="86" height="14" fill="#f7c9c0"/>
+        <rect x="502" y="100" width="86" height="14" fill="#f7c9c0"/><rect x="597" y="100" width="86" height="14" fill="#f7c9c0"/>
+        <g font-size="9" fill="#8d2412" text-anchor="middle">
+          <text x="165" y="110" fill="#165947">Clean</text><text x="260" y="110" fill="#165947">Clean</text>
+          <text x="355" y="110">Day T warm</text><text x="450" y="110">Day T warm</text>
+          <text x="545" y="110">Rain clog+T</text><text x="640" y="110">T +6.9°C peak</text>
+        </g>
+        <!-- S05 -->
+        <text x="12" y="130" font-size="10.5" fill="#1c242b">S05 Eastside</text>
+        <rect x="122" y="119" width="86" height="14" fill="#fde7b2"/><rect x="217" y="119" width="86" height="14" fill="#f7c9c0"/>
+        <rect x="312" y="119" width="86" height="14" fill="#cde8dc"/><rect x="407" y="119" width="86" height="14" fill="#cde8dc"/>
+        <rect x="502" y="119" width="86" height="14" fill="#cde8dc"/><rect x="597" y="119" width="86" height="14" fill="#cde8dc"/>
+        <g font-size="9" fill="#165947" text-anchor="middle">
+          <text x="165" y="129" fill="#7c5407">RH sat Mar 7</text><text x="260" y="129" fill="#8d2412">RH &gt;100%</text><text x="355" y="129">Clean</text>
+          <text x="450" y="129">Clean</text><text x="545" y="129">Clean</text><text x="640" y="129">Clean</text>
+        </g>
+        <!-- S06 -->
+        <text x="12" y="149" font-size="10.5" fill="#1c242b">S06 South Hills</text>
+        <rect x="122" y="138" width="86" height="14" fill="#cde8dc"/><rect x="217" y="138" width="86" height="14" fill="#cde8dc"/>
+        <rect x="312" y="138" width="86" height="14" fill="#cde8dc"/><rect x="407" y="138" width="86" height="14" fill="#fde7b2"/>
+        <rect x="502" y="138" width="86" height="14" fill="#fde7b2"/><rect x="597" y="138" width="86" height="14" fill="#fde7b2"/>
+        <g font-size="9" fill="#7c5407" text-anchor="middle">
+          <text x="165" y="148" fill="#165947">Clean</text><text x="260" y="148" fill="#165947">Clean</text><text x="355" y="148" fill="#165947">Clean</text>
+          <text x="450" y="148">Clock &minus;6h</text><text x="545" y="148">Clock &minus;6h</text><text x="640" y="148">Clock &minus;6h</text>
+        </g>
+        <!-- S07 -->
+        <text x="12" y="168" font-size="10.5" fill="#1c242b">S07 Riverbend</text>
+        <rect x="122" y="157" width="86" height="14" fill="#cde8dc"/><rect x="217" y="157" width="86" height="14" fill="#cde8dc"/>
+        <rect x="312" y="157" width="86" height="14" fill="#cde8dc"/><rect x="407" y="157" width="86" height="14" fill="#fde7b2"/>
+        <rect x="502" y="157" width="86" height="14" fill="#fde7b2"/><rect x="597" y="157" width="86" height="14" fill="#fde7b2"/>
+        <g font-size="9" fill="#7c5407" text-anchor="middle">
+          <text x="165" y="167" fill="#165947">Clean</text><text x="260" y="167" fill="#165947">Clean</text><text x="355" y="167" fill="#165947">Clean</text>
+          <text x="450" y="167">Wind 0.25&times;</text><text x="545" y="167">Wind 0.25&times;</text><text x="640" y="167">Wind 0.25&times;</text>
+        </g>
+        <!-- S08 -->
+        <text x="12" y="187" font-size="10.5" fill="#1c242b">S08 Plains Grange</text>
+        <rect x="122" y="176" width="86" height="14" fill="#cde8dc"/><rect x="217" y="176" width="86" height="14" fill="#cde8dc"/>
+        <rect x="312" y="176" width="86" height="14" fill="#f7c9c0"/><rect x="407" y="176" width="86" height="14" fill="#cde8dc"/>
+        <rect x="502" y="176" width="86" height="14" fill="#cde8dc"/><rect x="597" y="176" width="86" height="14" fill="#fde7b2"/>
+        <g font-size="9" fill="#165947" text-anchor="middle">
+          <text x="165" y="186">Clean</text><text x="260" y="186">Clean</text><text x="355" y="186" fill="#8d2412">36h gap</text>
+          <text x="450" y="186">Clean</text><text x="545" y="186">Clean</text><text x="640" y="186" fill="#7c5407">Dup 5 Apr</text>
+        </g>
+      </svg>
+      <div class="legend">
+        <span><i class="dot" style="background:#cde8dc;border:1px solid #9ecdb8;"></i>Clean / usable as-is</span>
+        <span><i class="dot" style="background:#fde7b2;border:1px solid #e0be6a;"></i>Usable after desk fix (calibration / clock / dedup)</span>
+        <span><i class="dot" style="background:#f7c9c0;border:1px solid #d99184;"></i>Exclude affected channel window</span>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <h3>2. Technician Visit Plan (1 Hour at S04)</h3>
+        <ul>
+          <li><strong>First 15 min — Inspect the radiation shield:</strong> Check whether the 15 March fence/post repainting coated or clogged the louvered vents, reduced airflow, or placed bright white glare directly under the passive shield.</li>
+          <li><strong>Next 25 min — Clean or replace shield &amp; verify against handheld probe:</strong> Swap or scrub clogged louvers and compare S04 reading in direct midday sun against a shaded reference thermometer.</li>
+          <li><strong>Last 20 min — Quick check on rain funnel &amp; wiring:</strong> Confirm the 2 Apr funnel cleaning holds water cleanly (test with 10 tips) and tighten sensor leads.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>3. Why Not the Other Active Stations?</h3>
+        <ul>
+          <li><strong>S06 (South Hills clock &minus;6h):</strong> Second priority, but historical data is 100% recoverable at a desk by shifting timestamps +6h; a volunteer there can reset the logger clock to UTC by phone.</li>
+          <li><strong>S07 (Riverbend wind) &amp; S02 (North Mesa pressure):</strong> Both are constant calibration shifts (&times;3.95 wind, &minus;6.6 hPa pressure) that can be corrected cleanly in software before Monday's summary.</li>
+        </ul>
+      </div>
+    </div>
+
+    <footer>
+      <span>Generated from automated QA pass (check_network.py) + manual verification</span>
+      <span>Flags written to flags.csv (24 entries)</span>
+    </footer>
+  </div>
+</body>
+</html>
