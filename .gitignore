@@ -1,0 +1,16 @@
+# Never commit the data pack or raw archives
+ridgeline_data_pack/
+data_pack/
+*.zip
+*.pdf
+!report.pdf
+
+# Keep walkthrough local per user request
+walkthrough.md
+
+# Python / OS artifacts
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+venv/
