@@ -1,5 +1,5 @@
 Krisha Oswal
-krishaoswal333@gmail.com
+krisha.oswal06@gmail.com
 Video: <PASTE_UNLISTED_VIDEO_LINK>
 Run: python3 check_network.py <pack_folder>
 
