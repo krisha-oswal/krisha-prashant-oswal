@@ -1,7 +1,7 @@
 Krisha Oswal
 krisha.oswal06@gmail.com
 Video: https://drive.google.com/file/d/1ndhiSeZDEEKwE7Vor4iPW2GZyRYMcwa8/view?usp=drive_link
-Run: python3 check_network.py <pack_folder>
+Run: python3 check_network.py 
 
 # Ridgeline Weather Network Quality Checker
 
