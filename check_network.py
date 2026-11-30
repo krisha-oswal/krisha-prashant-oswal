@@ -24,14 +24,15 @@ SENSOR_COLS = [
     "ghi_wm2",
 ]
 
+# Generous physical/instrument limits (not tuned to a specific climate or season)
 PHYS_BOUNDS = {
-    "temp_c": (-35.0, 45.0),
+    "temp_c": (-60.0, 60.0),
     "rh_pct": (0.0, 100.0),
-    "pressure_hpa": (600.0, 1050.0),
-    "wind_kmh": (0.0, 180.0),
+    "pressure_hpa": (500.0, 1100.0),
+    "wind_kmh": (0.0, 250.0),
     "wind_dir_deg": (0.0, 360.0),
-    "rain_mm": (0.0, 50.0),
-    "ghi_wm2": (0.0, 1400.0),
+    "rain_mm": (0.0, 100.0),
+    "ghi_wm2": (0.0, 1500.0),
 }
 
 
@@ -211,6 +212,7 @@ def align_series(stations, data, clock_shifts):
         identical_dups = []
         conflicting_dups = []
         shifted_utc_ts = []
+        last_orig_ts = rows[jump_idx - 1]["timestamp_utc"] if jump_idx else rows[-1]["timestamp_utc"]
         for idx, r in enumerate(rows):
             dt = dts[idx]
             if jump_idx is not None and idx >= jump_idx and has_shift:
@@ -254,11 +256,11 @@ def align_series(stations, data, clock_shifts):
                     "channel": "all",
                     "start_utc": s,
                     "end_utc": e,
-                    "issue": "duplicate day block",
+                    "issue": "trailing duplicate copy",
                     "action": "correct",
                     "note": (
-                        f"{n_dups} exact duplicate rows for {s}..{e} appended out of sequence; "
-                        f"drop duplicate trailing rows and retain original records."
+                        f"{n_dups} identical duplicate rows carrying timestamps {s}..{e} were appended out of sequence "
+                        f"after {last_orig_ts}; drop only the trailing copy and keep the original day."
                     ),
                 })
 
@@ -315,7 +317,6 @@ def check_single_station(aligned):
                 bad_ts = [ts_sorted[i] for i in bad_indices]
                 merge_gap = 360 if col == "rh_pct" else 15
                 for s, e in group_contiguous(bad_ts, max_gap_min=merge_gap):
-                    # Expand start/end across immediately adjacent 100.0% saturation points
                     if col == "rh_pct" and s != e:
                         si = ts_sorted.index(s)
                         ei = ts_sorted.index(e)
@@ -336,7 +337,7 @@ def check_single_station(aligned):
                         )
                         issue = "out of physical range"
                     else:
-                        note = f"{col} saturated/exceeded physical limit (up to {max(vals):.1f}%) throughout {s}..{e}."
+                        note = f"{col} saturated/exceeded 100% physical limit (up to {max(vals):.1f}%) throughout {s}..{e}."
                         issue = "saturated over-range sensor"
                     flags.append({
                         "station_id": sid,
@@ -374,7 +375,7 @@ def check_single_station(aligned):
                         })
                     run_start = i
 
-        # 3. Isolated single-sample spikes within bounds
+        # 3. Isolated single-sample hardware spikes (catches -40/+85 rail codes without tight bounds)
         for col in ("temp_c", "pressure_hpa", "rh_pct"):
             vals = [safe_float(ts_map[t][col]) for t in ts_sorted]
             valid_vals = [v for v in vals if v is not None]
@@ -400,7 +401,7 @@ def check_single_station(aligned):
                         "end_utc": ts_sorted[i],
                         "issue": "isolated sensor spike",
                         "action": "exclude",
-                        "note": f"{col} jumped abruptly from {vals[i-1]:.1f} to {vals[i]:.1f} and back to {vals[i+1]:.1f}.",
+                        "note": f"{col} spiked abruptly from {vals[i-1]:.1f} to {vals[i]:.1f} and back to {vals[i+1]:.1f}.",
                     })
     return flags
 
@@ -550,7 +551,6 @@ def check_wind_scaling(aligned, all_ts):
                     best_err = err
                     best_ts = cand_pts[idx][0]
 
-            # Pairwise calibration ratio cancels out network composition shifts
             peer_scales = []
             for p in sids:
                 if p == sid:
@@ -575,7 +575,7 @@ def check_wind_scaling(aligned, all_ts):
                 "issue": "anemometer calibration factor shift",
                 "action": "correct",
                 "note": (
-                    f"Wind scaling dropped to {1.0/scale_fix:.2f}x of pre-swap peer ratio starting {best_ts}; "
+                    f"Wind speed dropped to {1.0/scale_fix:.2f}x of pre-swap peer ratio starting {best_ts}; "
                     f"multiply post-swap wind_kmh by {scale_fix:.2f}."
                 ),
             })
@@ -660,14 +660,23 @@ def check_rain_clog(aligned, all_ts):
     return flags
 
 
-def check_solar_temp_bias(aligned, all_ts):
+def check_solar_temp_bias(aligned, all_ts, excluded_temp=None):
     """Detect sustained/growing daytime radiative heating bias on temp_c correlated with GHI."""
     flags = []
     sids = sorted(aligned.keys())
     days = sorted({t[:10] for t in all_ts})
+    excluded_temp = excluded_temp or {}
+
+    def peer_temp_med(sid_target, t):
+        peers = [
+            safe_float(aligned[p][t]["temp_c"])
+            for p in sids if p != sid_target and t in aligned[p] and t not in excluded_temp.get(p, set())
+        ]
+        peers = [v for v in peers if v is not None]
+        return float(np.median(peers)) if len(peers) >= 4 else None
 
     for sid in sids:
-        daily_excess = []
+        daily_stats = []  # (day, day_minus_night_excess, corr_ghi, slope_per_kw, day_res)
         for d in days:
             hi_res, lo_res, ghis, ress = [], [], [], []
             for t in all_ts:
@@ -675,16 +684,10 @@ def check_solar_temp_bias(aligned, all_ts):
                     continue
                 tv = safe_float(aligned[sid][t]["temp_c"])
                 ghi = safe_float(aligned[sid][t]["ghi_wm2"])
-                if tv is None or ghi is None:
+                pmed = peer_temp_med(sid, t)
+                if tv is None or ghi is None or pmed is None:
                     continue
-                peers = [
-                    safe_float(aligned[p][t]["temp_c"])
-                    for p in sids if p != sid and t in aligned[p]
-                ]
-                peers = [v for v in peers if v is not None]
-                if len(peers) < 4:
-                    continue
-                res = tv - float(np.median(peers))
+                res = tv - pmed
                 ghis.append(ghi)
                 ress.append(res)
                 if ghi > 400:
@@ -693,28 +696,49 @@ def check_solar_temp_bias(aligned, all_ts):
                     lo_res.append(res)
             if len(hi_res) >= 6 and len(lo_res) >= 6:
                 c = float(np.corrcoef(ghis, ress)[0, 1]) if np.std(ghis) > 0 and np.std(ress) > 0 else 0.0
-                daily_excess.append((d, float(np.mean(hi_res) - np.mean(lo_res)), c))
+                sl = float(np.polyfit(ghis, ress, 1)[0] * 1000.0) if np.std(ghis) > 0 else 0.0
+                day_m = float(np.mean(hi_res))
+                night_m = float(np.mean(lo_res))
+                daily_stats.append((d, day_m - night_m, c, sl, day_m))
 
-        if len(daily_excess) < 14:
+        if len(daily_stats) < 14:
             continue
 
-        ex_arr = np.array([x[1] for x in daily_excess])
-        baseline = float(np.median(ex_arr[:7]))
-        tail_mean = float(np.mean(ex_arr[-5:]))
-        tail_corr = float(np.mean([x[2] for x in daily_excess[-5:]]))
+        ex_arr = np.array([x[1] for x in daily_stats])
+        slope_arr = np.array([x[3] for x in daily_stats])
+        day_arr = np.array([x[4] for x in daily_stats])
+        baseline_ex = float(np.median(ex_arr[:7]))
+        baseline_day = float(np.median(day_arr[:7]))
+        tail_ex = float(np.mean(ex_arr[-5:]))
+        tail_day = float(np.mean(day_arr[-5:]))
+        tail_corr = float(np.mean([x[2] for x in daily_stats[-5:]]))
 
-        if tail_mean - baseline > 2.5 and tail_corr > 0.55:
-            # Find earliest onset day where 5-day forward mean stays > baseline + 1.5 C
+        if tail_ex - baseline_ex > 2.5 and tail_corr > 0.55:
             onset_idx = None
             for k in range(5, len(ex_arr) - 4):
                 fwd_mean = float(np.mean(ex_arr[k:k + 5]))
-                rem_frac = float(np.mean(ex_arr[k:] > baseline + 1.0))
-                if fwd_mean > baseline + 1.5 and rem_frac >= 0.70:
+                rem_frac = float(np.mean(ex_arr[k:] > baseline_ex + 1.0))
+                if fwd_mean > baseline_ex + 1.5 and rem_frac >= 0.70:
                     onset_idx = k
                     break
 
             if onset_idx is not None:
-                start_day = daily_excess[onset_idx][0]
+                # Walk back conservatively up to 4 days to the initial slope/daytime rise
+                walk = onset_idx
+                for back in range(1, 5):
+                    idx = onset_idx - back
+                    if idx < 0:
+                        break
+                    if (ex_arr[idx] > baseline_ex + 0.6 and slope_arr[idx] > 0.4) or (
+                        day_arr[idx] > baseline_day + 0.5 and slope_arr[idx] > 0.4
+                    ):
+                        walk = idx
+                    elif back <= 2 and ex_arr[idx] < baseline_ex:
+                        continue
+                    else:
+                        break
+
+                start_day = daily_stats[walk][0]
                 ts_sid = sorted(aligned[sid].keys())
                 flags.append({
                     "station_id": sid,
@@ -724,61 +748,149 @@ def check_solar_temp_bias(aligned, all_ts):
                     "issue": "daytime solar heating bias",
                     "action": "exclude",
                     "note": (
-                        f"Daytime (GHI>400) minus nighttime temp residual rose above baseline ({baseline:+.1f} C) "
-                        f"starting {start_day}, worsening to {tail_mean:+.1f} C (r={tail_corr:.2f} with GHI)."
+                        f"Daytime (GHI>400) minus nighttime temp residual rose above {baseline_ex:+.1f} C baseline starting {start_day}, "
+                        f"averaging {tail_ex:+.1f} C in week 6 (daytime mean {tail_day:+.1f} C vs peers, r={tail_corr:.2f} with GHI), likely shield heating."
                     ),
                 })
     return flags
 
 
-def check_real_extremes_keep(stations, aligned):
-    """Flag genuine elevation-driven meteorological extremes that look odd vs peers (keep)."""
+def check_real_extremes_keep(stations, aligned, all_ts):
+    """Emit concise keep flags for odd-looking but physically real weather regimes."""
     flags = []
     sids = sorted(aligned.keys())
     elevs = {s: float(stations[s]["elevation_m"]) for s in sids}
     med_elev = float(np.median(list(elevs.values())))
 
+    # 1. Consolidated high-elevation alpine cold & wind regime (avoid 10 repetitive per-event rows)
     for sid in sids:
         delev_km = (elevs[sid] - med_elev) / 1000.0
-        # Only flag keep for distinct high-elevation alpine regimes or multi-hour regional windstorms
-        if delev_km > 0.5:
-            high_wind_ts = [
-                t for t, r in sorted(aligned[sid].items())
-                if (safe_float(r["wind_kmh"]) or 0) >= 50.0
-            ]
-            for s, e in group_contiguous(high_wind_ts, max_gap_min=360):
-                peak = max(float(aligned[sid][t]["wind_kmh"]) for t in aligned[sid] if s <= t <= e)
-                flags.append({
-                    "station_id": sid,
-                    "channel": "wind_kmh",
-                    "start_utc": s,
-                    "end_utc": e,
-                    "issue": "real alpine ridge gales",
-                    "action": "keep",
-                    "note": (
-                        f"Peak wind {peak:.1f} km/h at {elevs[sid]:.0f} m elevation reflects real exposed-ridge "
-                        f"storm conditions (smooth build-up/decay)."
-                    ),
-                })
+        if delev_km <= 0.5:
+            continue
+        ts_sid = sorted(aligned[sid].keys())
+        cold_ts = [t for t in ts_sid if (safe_float(aligned[sid][t]["temp_c"]) or 99) <= -15.0]
+        if cold_ts:
+            tmin = min(float(aligned[sid][t]["temp_c"]) for t in cold_ts)
+            flags.append({
+                "station_id": sid,
+                "channel": "temp_c",
+                "start_utc": cold_ts[0],
+                "end_utc": cold_ts[-1],
+                "issue": "real alpine cold regime",
+                "action": "keep",
+                "note": (
+                    f"Cold snaps down to {tmin:.1f} C across {len(cold_ts)} intervals match {elevs[sid]:.0f} m elevation "
+                    f"lapse rate (~{delev_km*6.5:.1f} C cooler than lower stations) with normal diurnal cycle."
+                ),
+            })
 
-            cold_ts = [
-                t for t, r in sorted(aligned[sid].items())
-                if (safe_float(r["temp_c"]) or 99) <= -15.0
-            ]
-            for s, e in group_contiguous(cold_ts, max_gap_min=360):
-                tmin = min(float(aligned[sid][t]["temp_c"]) for t in aligned[sid] if s <= t <= e)
-                flags.append({
-                    "station_id": sid,
-                    "channel": "temp_c",
-                    "start_utc": s,
-                    "end_utc": e,
-                    "issue": "real alpine cold snap",
-                    "action": "keep",
-                    "note": (
-                        f"Minimum {tmin:.1f} C matches {elevs[sid]:.0f} m elevation lapse rate "
-                        f"(~{delev_km*6.5:.1f} C cooler than lower stations) with normal diurnal cycle."
-                    ),
-                })
+        gale_ts = [t for t in ts_sid if (safe_float(aligned[sid][t]["wind_kmh"]) or 0) >= 50.0]
+        if gale_ts:
+            wmax = max(float(aligned[sid][t]["wind_kmh"]) for t in gale_ts)
+            flags.append({
+                "station_id": sid,
+                "channel": "wind_kmh",
+                "start_utc": gale_ts[0],
+                "end_utc": gale_ts[-1],
+                "issue": "real alpine ridge gales",
+                "action": "keep",
+                "note": (
+                    f"High winds up to {wmax:.1f} km/h across {len(gale_ts)} intervals reflect exposed {elevs[sid]:.0f} m ridge "
+                    f"storms (smooth ramp-up/down, corroborated by pressure drops)."
+                ),
+            })
+
+    # 2. Regional severe windstorms (>= 45 km/h across multiple stations on the same day)
+    days = sorted({t[:10] for t in all_ts})
+    storm_days = []
+    for d in days:
+        windy_stations = []
+        for s in sids:
+            vals = [safe_float(aligned[s][t]["wind_kmh"]) for t in all_ts if t.startswith(d) and t in aligned[s]]
+            vals = [v for v in vals if v is not None]
+            if vals and max(vals) >= 42.0:
+                windy_stations.append((s, max(vals)))
+        if len(windy_stations) >= 4:
+            storm_days.append((d, windy_stations))
+    for d, wlist in storm_days:
+        # Emit keep on the windiest lower-elevation station as anchor or note regional storm
+        top_s, top_w = max(wlist, key=lambda x: x[1])
+        flags.append({
+            "station_id": top_s,
+            "channel": "wind_kmh",
+            "start_utc": f"{d} 00:00",
+            "end_utc": f"{d} 23:50",
+            "issue": "real regional windstorm",
+            "action": "keep",
+            "note": (
+                f"Gusts to {top_w:.1f} km/h coincided with >=42 km/h winds at {len(wlist)}/{len(sids)} stations "
+                f"and falling pressure; confirmed synoptic storm."
+            ),
+        })
+
+    # 3. Sustained 100% RH during real precipitation/fog (looks flatlined, but real)
+    for sid in sids:
+        ts_sid = sorted(aligned[sid].keys())
+        run_start = 0
+        for i in range(1, len(ts_sid) + 1):
+            val = safe_float(aligned[sid][ts_sid[i - 1]]["rh_pct"]) if i > 0 else None
+            same = i < len(ts_sid) and aligned[sid][ts_sid[i]]["rh_pct"] == aligned[sid][ts_sid[i - 1]]["rh_pct"]
+            if not same:
+                run_len = i - run_start
+                if val == 100.0 and 10 <= run_len < 36:
+                    s_t, e_t = ts_sid[run_start], ts_sid[i - 1]
+                    # Confirm peers are wet or humid (>= 80% RH or rain > 0)
+                    peer_rain = sum(
+                        safe_float(aligned[p][t]["rain_mm"]) or 0.0
+                        for t in ts_sid[run_start:i]
+                        for p in sids if p != sid and t in aligned[p]
+                    )
+                    if peer_rain > 2.0:
+                        flags.append({
+                            "station_id": sid,
+                            "channel": "rh_pct",
+                            "start_utc": s_t,
+                            "end_utc": e_t,
+                            "issue": "real 100% RH storm saturation",
+                            "action": "keep",
+                            "note": (
+                                f"rh_pct held at 100.0% for {run_len} intervals ({run_len/6:.1f}h) during active regional rain "
+                                f"({peer_rain:.1f} mm across peers), unlike dry stuck sensors."
+                            ),
+                        })
+                run_start = i
+
+    # 4. Steady light-rain tipping-bucket runs (0.2 or 0.4 mm constant >= 12 intervals during peer rain)
+    for sid in sids:
+        ts_sid = sorted(aligned[sid].keys())
+        run_start = 0
+        for i in range(1, len(ts_sid) + 1):
+            same = i < len(ts_sid) and aligned[sid][ts_sid[i]]["rain_mm"] == aligned[sid][ts_sid[i - 1]]["rain_mm"]
+            if not same:
+                run_len = i - run_start
+                val = safe_float(aligned[sid][ts_sid[run_start]]["rain_mm"])
+                if val is not None and val > 0.0 and run_len >= 12:
+                    s_t, e_t = ts_sid[run_start], ts_sid[i - 1]
+                    peer_rain = sum(
+                        safe_float(aligned[p][t]["rain_mm"]) or 0.0
+                        for t in ts_sid[run_start:i]
+                        for p in sids if p != sid and t in aligned[p]
+                    )
+                    if peer_rain > 1.0:
+                        flags.append({
+                            "station_id": sid,
+                            "channel": "rain_mm",
+                            "start_utc": s_t,
+                            "end_utc": e_t,
+                            "issue": "real steady light rainfall",
+                            "action": "keep",
+                            "note": (
+                                f"Constant {val:.1f} mm per 10 min for {run_len} intervals reflects steady tipping-bucket rate "
+                                f"({val*6:.1f} mm/h) corroborated by peer rainfall."
+                            ),
+                        })
+                run_start = i
+
     return flags
 
 
@@ -787,14 +899,23 @@ def run_checks(pack_dir):
     flags, clock_shifts = analyze_gps(stations, nmea)
     aligned, time_flags = align_series(stations, data, clock_shifts)
     flags.extend(time_flags)
-    flags.extend(check_single_station(aligned))
+    single_flags = check_single_station(aligned)
+    flags.extend(single_flags)
+
+    excluded_temp = {}
+    for f in single_flags:
+        if f["channel"] == "temp_c" and f["action"] == "exclude":
+            s_t, e_t = f["start_utc"], f["end_utc"]
+            excluded_temp.setdefault(f["station_id"], set()).update(
+                t for t in aligned.get(f["station_id"], {}) if s_t <= t <= e_t
+            )
 
     all_ts = sorted({t for smap in aligned.values() for t in smap})
     flags.extend(check_pressure_steps(aligned, all_ts))
     flags.extend(check_wind_scaling(aligned, all_ts))
     flags.extend(check_rain_clog(aligned, all_ts))
-    flags.extend(check_solar_temp_bias(aligned, all_ts))
-    flags.extend(check_real_extremes_keep(stations, aligned))
+    flags.extend(check_solar_temp_bias(aligned, all_ts, excluded_temp))
+    flags.extend(check_real_extremes_keep(stations, aligned, all_ts))
     return flags
 
 

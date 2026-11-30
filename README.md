@@ -26,7 +26,7 @@ This writes `flags.csv` into the current working directory.
 5. **Multiplicative Wind Calibration Shift (`check_wind_scaling`)**: Uses daily log-ratio change-points and pairwise peer wind ratios (`>= 5 km/h`) to detect anemometer k-factor swaps (`S07` `0.25x` scaling -> `3.95x` recovery multiplier).
 6. **Clogged Rain Funnel & Dump Detection (`check_rain_clog`)**: Flags regional storm days with `0.0 mm` at one station followed by dry-weather tipping dumps (`S04` `33.4 mm` release).
 7. **Solar-Coupled Daytime Temperature Bias (`check_solar_temp_bias`)**: Tracks daytime (`GHI > 400`) minus nighttime (`GHI < 20`) temperature residuals to catch radiation-shield heating (`S04` post-March 15).
-8. **Alpine Extreme Verification (`check_real_extremes_keep`)**: Marks genuine high-elevation ridge gales and cold snaps (`S01`) as `keep`.
+8. **Real Extreme & Storm Verification (`check_real_extremes_keep`)**: Marks genuine high-elevation cold/gale regimes (`S01`), regional windstorms (`Mar 4`, `Mar 19`), sustained `100% RH` storm saturation, and steady `0.2 mm` light rain as `keep`.
 
 ## What I Did Not Get To
 

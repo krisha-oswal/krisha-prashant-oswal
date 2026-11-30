@@ -1,30 +1,33 @@
 # Engineering Decisions
 
-## 01 · The visit (1 hour, 1 station next week)
-Send the technician to **S04 (Foothills Community Garden)**.
+## 01 · The visit
+Send the volunteer technician to S04 (Foothills Community Garden) on a clear day between 11:00 AM and 2:00 PM local time, because the fault only shows up in strong midday sun.
 
-- **Check first (0–15 min):** Inspect the passive radiation shield and thermometer housing for paint on the louvers, blocked airflow, or bright glare off the newly painted white fence and post (repainted 15 March).
-- **Remainder of visit (15–60 min):** Clean or swap the radiation shield if louvers are obstructed, verify S04's air temperature in full midday sun against a shaded handheld reference probe, and run a 10-tip water test through the rain funnel (cleaned 2 April) while checking cable terminations.
-- **Why S04 and not the second-best (S06, South Hills Fire Station):** S06's `-6h` logger clock shift (MDT instead of UTC) affects all channels, *but* historical S06 data is 100% recoverable in software (`+6h`) and a local fire-station volunteer can reset the logger clock by phone. By contrast, S04's daytime temperature bias is nonlinear and worsening—rising from roughly `+1 °C` in mid-March to **`+6.9 °C` peak** in bright sun by 11 April—so it cannot be reliably inverted at a desk and loses S04's spring temperature record unless fixed physically. (Similarly, S02's `+6.6 hPa` pressure offset and S07's `0.25x` wind scaling are stable constants fixable in software first.)
+First check on site: hold a shaded handheld reference thermometer next to the station for a few minutes and compare it against S04's live reading. Looking at the thermometer cover alone won't tell us how many degrees warm it actually is. After recording that offset, inspect the vented cover and post for paint clogging the air slots or glare bouncing off the white fence painted on 15 March, clean or swap the cover if airflow is restricted, and pour water through the rain funnel (10-tip test) to confirm the 2 April unclogging is holding.
+
+A visit next week cannot recover S04's March 15–April 11 temperatures—those stay excluded unless the side-by-side test lets us model the bias—but it stops future daytime errors before late spring and summer heat.
+
+Why S04 and not S03 (Valley Library): S03 is the honest runner-up because it has an unresolved hardware fault (four isolated -40 °C / +85 °C wiring spikes through 8 April, plus an 80-hour freeze at 6.5 °C on 18–21 March) whose cause we don't know. S02's pressure jump (+6.6 hPa), S06's clock shift (-6 hours), and S07's wind scaling (0.25x) are all steady offsets we can adjust in software first. Between S04 and S03, S04 is biasing every sunny day right now (+3.8 °C average in week 6), while S03 only dropped four 10-minute readings outside its March freeze.
 
 ## 02 · Your least certain call
-My least certain call in `flags.csv` is **S04 `temp_c` (`2025-03-18 12:00` to `2025-04-11 23:50`, `exclude`)**—specifically both the exact onset day and whether nighttime readings should be excluded along with daytime readings.
+I am least sure about S04 temp_c (2025-03-15 12:00 to 2025-04-11 23:50, exclude)—both the exact start date and whether nighttime readings should be excluded too.
 
-- **Evidence to exclude from mid-March:** The maintenance log dates the fence/post repaint to 15 March; daytime (`GHI > 400 W/m²`) minus nighttime temperature residuals climb from `-0.6 °C` pre-March 15 to `+1.0..+2.8 °C` in Weeks 3–5 and **`+4.7 °C` mean (`+6.9 °C` peak)** by 11 April, while correlation with GHI jumps from `r = 0.12` to `r = 0.86`.
-- **Evidence against blanket exclusion:** Nighttime residuals remain normal (`-0.1 °C` to `-1.5 °C`), cool/windy weather on 17–18 March delayed the detector trigger until 18 March (even though the repaint happened 15 March), and a milder warming could reflect local garden microclimate rather than shield failure.
-- **Single piece of information to settle it:** A **24-hour collocated comparison with an aspirated reference thermometer (plus visual inspection of the shield louvers)**—which immediately separates genuine garden warming from solar shield heating and confirms whether S04 nighttime temperatures remain unbiased.
+- For excluding from 15 March: the maintenance log puts the fence and post repainting on 15 March, and S04's daytime-minus-nighttime temperature residual climbs from -0.6 °C before mid-March to +3.8 °C in week 6 (r = 0.86 with sunlight). Starting conservatively on 15 March avoids keeping biased afternoons.
+- Against a blanket exclusion: 17–18 March were overcast/cool nights where the bias hadn't clearly separated yet, S04's nighttime readings remain near normal (-0.1 °C vs peers in week 6), and a date match with the painting isn't proof by itself.
 
-## 03 · Where an automated/AI approach was wrong
-1. **Naive MAD cross-station outliers (`v0.1`):** The first-pass checker used `|val - network_median| > 5 * MAD` across all 8 stations. It looked standard on paper, but generated **401 false flags**—marking all 6 weeks of S01's pressure (`~709 hPa` vs `~840 hPa`), cold snaps (`-18.7 °C`), and ridge gusts (`60.4 km/h`) as faults simply because S01 sits at 2,913 m (~1,300 m higher than the rest). Catching that forced elevation-aware comparisons and `keep` logic.
-2. **Raw peer-median pressure baseline & 1s GPS jitter (`v0.2`):** Subtracting `np.median(raw_peers)` failed as soon as S08 dropped out (16 March) and S02 stepped `+6.5 hPa` (21 March): shifting the peer set/middle rank moved the median, triggering **false pressure step flags on all 6 healthy stations (S03–S08)**. Simultaneously, rounding NMEA clock offset to the nearest second (`-21599s`) shifted S06 timestamps to `:09/:19/:29` instead of `:10/:20/:30`. Fixing both required pairwise peer baselines and nearest-minute rounding (`-21600s`).
+What would settle it: one 24-hour side-by-side run against a shaded reference thermometer on site, which separates real garden warmth from cover heating and confirms whether S04's nights are still clean enough to use.
+
+## 03 · Where the AI was wrong
+1. In an early summary and report draft, the AI wrote: *"7 of 8 stations are usable... Exclude only 4 specific sensor windows"* and *"reads up to +6.9 °C too warm."* Checking those lines against flags.csv and the raw CSVs showed three slips at once: it said "three desk fixes" while listing four stations, S04 is still usable outside its clogged rain week and mid-March+ daytime temperatures, and +6.9 °C was one 10-minute difference against a 3-station subset rather than the week-6 average bias (+3.8 °C).
+2. In the v0.2 checker, the AI subtracted `np.median(peers)` to check pressure steps (`"res_vals.append(float(aligned[sid][t]['pressure_hpa']) - np.median(peers))"`). That looked standard, yet running it flagged all six healthy stations (S03–S08) with fake pressure jumps as soon as S08 dropped out and middle-ranked S02 stepped +6.6 hPa—because both events shifted the peer median. Switching to pairwise differences fixed it.
 
 ## 04 · Scaling to 500 unattended stations next year
-- **Change:** Replace global 8-station peer medians with **spatial/elevation k-nearest neighbors** (using `stations.csv` distance and elevation bands), normalize pressure hypsometrically before comparison, and aggregate flags into ranked **station-level incident tickets** rather than raw interval rows.
-- **Drop:** Per-event `keep` rows for normal alpine weather (at 500 stations this would flood operators with thousands of non-actionable alerts) and individual `-40/+85 °C` spike rows from human queues (silently mask single-sample hardware fault codes; alert only when spike frequency rises).
-- **Refuse to automate:** **Unattended `correct` edits** (e.g., auto-multiplying wind by `3.95x` or adding `6.6 hPa` directly into published climate products without human sign-off—one false change-point from a real local windbreak or sensor icing would silently corrupt official records) and **automated technician dispatch** without human review of site access and maintenance history.
+- Change: Group each station with nearby peers in the same elevation band instead of comparing against one network-wide median, adjust pressure for elevation before comparing, and roll interval flags up into ranked station summaries.
+- Drop: Per-event `keep` rows for normal mountain cold snaps or windstorms (at 500 stations they would bury real problems), and individual -40/+85 °C spike alerts from human queues (mask isolated rail codes silently; alert only if spike counts climb).
+- Refuse to automate: Unattended `correct` edits (like auto-multiplying wind by 4x or shifting pressure without a person checking first, since one wrong change-point would silently rewrite official data) and automated technician dispatches without human review.
 
-## 05 · By hand: Solar noon at S04 on 20 March 2025
-- S04 longitude is **`105.146° W`**. Earth rotates `360° / 24 h = 15°/hour` (`4 minutes per degree`).
-- Mean solar noon offset from Greenwich (`0°`): `105.146° / 15°/h ≈ 7.01 hours = 7 h 01 min`, giving mean solar noon at **`19:01 UTC`**.
-- On 20 March (vernal equinox), the Equation of Time is roughly `-7.5 min` (the apparent sun runs ~7.5 min behind mean time), so highest sun occurs around **`19:01 + 7.5 min ≈ 19:08–19:09 UTC`**.
-- **Why it is useful here:** Comparing each station's daily `ghi_wm2` peak/centroid against `~19:05 UTC` verifies logger clocks **independently of GPS NMEA files**—immediately exposing S06's `-6h` clock shift when its solar centroid jumps from `18.8 UTC` to `13.0 UTC` after 24 March.
+## 05 · By hand: solar noon at S04 on 20 March 2025
+- S04 is at 105.146° W. Earth turns 15° per hour (4 minutes per degree).
+- Mean solar noon offset from Greenwich: 105.146 / 15 ≈ 7.01 hours = 7 h 01 min, so mean solar noon is 19:01 UTC.
+- Around 20 March (vernal equinox), the Equation of Time is roughly -7.5 min (sun runs slow), putting highest sun near **19:08–19:09 UTC**.
+- Usefulness here: Comparing daily peak sunlight (`ghi_wm2`) against ~19:05 UTC checks station clocks independently of GPS—catching S06's 6-hour clock shift when its solar noon jumps from ~18.8 UTC to ~13.0 UTC after 24 March.
